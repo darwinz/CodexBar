@@ -1,0 +1,30 @@
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.5
+BuildVersion:		25F71
+
+$ /Applications/Ghostty.app/Contents/MacOS/ghostty +version
+Ghostty 1.3.1
+
+Version
+  - version: 1.3.1
+  - channel: stable
+Build Config
+  - Zig version   : 0.15.2
+  - build mode    : .ReleaseFast
+  - app runtime   : .none
+  - font engine   : .coretext
+  - renderer      : renderer.generic.Renderer(renderer.Metal)
+  - libxev        : kqueue
+
+$ swiftc /Volumes/Tukar/Code/CodexBar/Sources/CodexBar/TerminalApp.swift main.swift -o ghostty-script-gen
+
+$ ./ghostty-script-gen
+tell application "Ghostty"
+    activate
+    new window with configuration {initial input:"cd ~/Code/CodexBar && claude" & linefeed}
+end tell
+
+$ ./ghostty-script-gen | osascript -   # returns the new Ghostty window id
+window id tab-group-a12181d60
